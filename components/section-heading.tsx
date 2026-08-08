@@ -10,31 +10,33 @@ export function SectionHeading({
   description,
   cta,
   align = "between",
+  onDark = false,
 }: {
   kicker?: string;
   title: React.ReactNode;
   description?: string;
   cta?: { href: string; label: string };
   align?: "between" | "center";
+  onDark?: boolean;
 }) {
   return (
     <div
       className={
         align === "center"
-          ? "flex flex-col items-center text-center gap-4 mb-14"
-          : "flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14"
+          ? "flex flex-col items-center text-center gap-3 mb-12"
+          : "flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12"
       }
     >
-      <div className={align === "center" ? "max-w-2xl" : "max-w-2xl"}>
+      <div className={align === "center" ? "max-w-3xl" : "max-w-3xl"}>
         {kicker && (
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6 }}
-            className="kicker mb-4"
+            transition={{ duration: 0.5 }}
+            className={`kicker mb-3 ${onDark ? "text-amber-light" : ""}`}
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-accent-electric" />
+            <span className="text-base leading-none">★</span>
             {kicker}
           </motion.p>
         )}
@@ -42,8 +44,10 @@ export function SectionHeading({
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="font-display text-section text-balance"
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className={`h-display text-section text-balance ${
+            onDark ? "text-bone-50" : "text-coal-950"
+          }`}
         >
           {title}
         </motion.h2>
@@ -52,8 +56,10 @@ export function SectionHeading({
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.8, delay: 0.05 }}
-            className="mt-4 text-white/60 max-w-lg text-balance"
+            transition={{ duration: 0.7, delay: 0.05 }}
+            className={`mt-4 max-w-xl text-base md:text-lg text-balance ${
+              onDark ? "text-bone-300" : "text-coal-600"
+            }`}
           >
             {description}
           </motion.p>
@@ -62,7 +68,11 @@ export function SectionHeading({
       {cta && (
         <Link
           href={cta.href}
-          className="inline-flex items-center gap-2 text-sm text-white/80 hover:text-white group self-start md:self-end"
+          className={`inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest group self-start md:self-end ${
+            onDark
+              ? "text-amber-light hover:text-bone-50"
+              : "text-barn hover:text-coal-950"
+          }`}
         >
           {cta.label}
           <ArrowRight

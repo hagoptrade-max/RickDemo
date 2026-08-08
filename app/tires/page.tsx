@@ -3,60 +3,62 @@ import { TireCard } from "@/components/tire-card";
 import { tires } from "@/lib/data";
 import { SlidersHorizontal } from "lucide-react";
 
-export const metadata = { title: "Tires · APEX" };
+export const metadata = { title: "Heavy-Duty Tires · Lone Star Wheel & Tire Co." };
 
 const filters = [
   "All",
-  "Performance",
-  "All-Season",
-  "Off-Road",
-  "Touring",
+  "All-Terrain",
+  "Mud-Terrain",
+  "Highway",
+  "Commercial",
+  "17\"",
   "18\"",
-  "19\"",
   "20\"",
+  "22.5\"",
 ];
 
 export default function TiresPage() {
   return (
     <>
       <PageHero
-        kicker="Collection · Tires"
+        kicker="Rubber That Works"
         title={
           <>
-            Where compound meets{" "}
-            <span className="italic font-light text-white/60">confidence.</span>
+            Heavy-duty tires,<br />
+            <span className="text-amber-light">every mile earned.</span>
           </>
         }
-        description="Elite rubber from Michelin, Pirelli, Continental, and more — matched to your driving style."
-        image="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=2400&q=80"
+        description="Michelin, Toyo, BFGoodrich, Cooper, Goodyear, Continental — every major name, stocked deep. All-terrains for the ranch, muds for the trail, commercial for the fleet."
+        image="https://images.unsplash.com/photo-1600661653561-629509216d81?auto=format&fit=crop&w=2400&q=80"
+        breadcrumb={[{ label: "Tires" }]}
       />
 
-      <section className="pb-24">
+      <section className="py-16 md:py-20 paper-texture">
         <div className="container-x">
-          <div className="glass rounded-3xl p-4 flex flex-wrap items-center gap-2 mb-10">
-            <span className="inline-flex items-center gap-2 text-xs text-white/60 pr-3 ml-2">
+          <div className="bg-bone-50 border-2 border-coal-900 rounded-md p-4 flex flex-wrap items-center gap-2 mb-10 shadow-card">
+            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-coal-950 pr-3 pl-2">
               <SlidersHorizontal size={14} />
               Filter
             </span>
-            <span className="h-6 w-px bg-white/10" />
+            <span className="h-6 w-px bg-coal-900/25" />
             {filters.map((f, i) => (
               <button
                 key={f}
                 className={
                   i === 0
-                    ? "px-4 py-2 rounded-full text-xs bg-white text-black font-medium"
-                    : "px-4 py-2 rounded-full text-xs text-white/70 hover:text-white hover:bg-white/[0.06] transition-colors"
+                    ? "px-4 py-2 rounded-md text-xs font-bold uppercase tracking-widest bg-coal-950 text-bone-50"
+                    : "px-4 py-2 rounded-md text-xs font-bold uppercase tracking-widest text-coal-700 hover:text-coal-950 hover:bg-bone-200 transition-colors"
                 }
               >
                 {f}
               </button>
             ))}
-            <div className="ml-auto flex items-center gap-2 text-xs text-white/60 pr-2">
-              <span>{tires.length} results</span>
+            <div className="ml-auto flex items-center gap-2 text-xs text-coal-600 pr-2 font-medium">
+              <span>{tires.length} in stock</span>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {tires.map((t) => (
               <TireCard key={t.id} tire={t} />
             ))}

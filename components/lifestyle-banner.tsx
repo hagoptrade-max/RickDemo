@@ -2,34 +2,22 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { lifestyleImage } from "@/lib/data";
 
 export function LifestyleBanner() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-  const y = useTransform(scrollYProgress, [0, 1], [-60, 60]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1.1, 1.0]);
-
   return (
-    <section ref={ref} className="relative py-16 md:py-24">
+    <section className="py-16 md:py-24">
       <div className="container-x">
-        <div className="relative overflow-hidden rounded-[2rem] md:rounded-[2.5rem] aspect-[16/10] md:aspect-[21/9]">
-          <motion.div style={{ y, scale }} className="absolute inset-0">
-            <Image
-              src={lifestyleImage}
-              alt=""
-              fill
-              sizes="100vw"
-              className="object-cover object-center"
-            />
-          </motion.div>
-          <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/40 to-transparent" />
+        <div className="relative overflow-hidden border-2 border-coal-950 shadow-card aspect-[16/10] md:aspect-[21/9]">
+          <Image
+            src="https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=2400&q=90"
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-coal-950 via-coal-950/60 to-transparent" />
 
           <div className="relative z-10 h-full flex items-end p-8 md:p-16">
             <div className="max-w-2xl">
@@ -38,49 +26,49 @@ export function LifestyleBanner() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.7 }}
-                className="kicker mb-5"
+                className="kicker text-amber-light"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-accent-electric" />
-                Editorial · Series 26
+                <span>★</span> Fleet Program · Since 1993
               </motion.p>
               <motion.h2
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.9, delay: 0.05 }}
-                className="font-display text-display font-semibold text-balance"
+                transition={{ duration: 0.8, delay: 0.05 }}
+                className="mt-4 h-display text-display text-bone-50 text-balance"
               >
-                Where the pavement
-                <br />
-                <span className="italic font-light text-white/70">ends.</span>
+                Running a fleet?<br />
+                <span className="italic font-normal font-serif normal-case tracking-tight text-amber-light">
+                  We've been there.
+                </span>
               </motion.h2>
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.9, delay: 0.15 }}
-                className="mt-4 text-white/70 max-w-md text-balance"
+                transition={{ duration: 0.8, delay: 0.15 }}
+                className="mt-4 text-bone-200 max-w-lg text-lg"
               >
-                A ground-up film following four builds, four terrains, and the
-                obsession behind every offset.
+                Volume pricing, net-30 terms, dedicated account rep, and 24-hour
+                nationwide fulfillment. From 5 trucks to 500.
               </motion.p>
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.9, delay: 0.25 }}
+                transition={{ duration: 0.8, delay: 0.25 }}
                 className="mt-8 flex gap-3"
               >
-                <Link href="/gallery" className="btn-primary group">
-                  Watch the story
+                <Link href="/contact" className="btn-primary group">
+                  Talk to Fleet Sales
                   <ArrowRight
                     size={16}
                     className="transition-transform group-hover:translate-x-0.5"
                   />
                 </Link>
-                <Link href="/wheels" className="btn-ghost">
-                  Shop the collection
-                </Link>
+                <a href="tel:9725550187" className="btn-cream">
+                  (972) 555-0187
+                </a>
               </motion.div>
             </div>
           </div>

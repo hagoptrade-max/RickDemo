@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
-import { wheels, tires } from "@/lib/data";
+import { wheels, tires, accessories } from "@/lib/data";
 import { ProductView } from "@/components/product-view";
 
 export function generateStaticParams() {
-  return [...wheels, ...tires].map((p) => ({ id: p.id }));
+  return [...wheels, ...tires, ...accessories].map((p) => ({ id: p.id }));
 }
 
 export default async function ProductPage({
@@ -38,12 +38,30 @@ export default async function ProductPage({
         id={tire.id}
         brand={tire.brand}
         model={tire.model}
-        subtitle={tire.type}
+        subtitle={tire.type.replace("-", " ")}
         size={tire.size}
         price={tire.price}
         rating={tire.rating}
         reviews={tire.reviews}
         image={tire.image}
+      />
+    );
+  }
+  const acc = accessories.find((a) => a.id === id);
+  if (acc) {
+    return (
+      <ProductView
+        variant="accessory"
+        id={acc.id}
+        brand={acc.brand}
+        model={acc.name}
+        subtitle={acc.category.replace("-", " ")}
+        size=""
+        price={acc.price}
+        rating={acc.rating}
+        reviews={acc.reviews}
+        image={acc.image}
+        tags={acc.tag ? [acc.tag] : undefined}
       />
     );
   }

@@ -3,43 +3,45 @@
 import Link from "next/link";
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Car } from "lucide-react";
+import { ArrowRight, Wrench } from "lucide-react";
 import { vehicleMakes, vehicleModels, vehicleYears } from "@/lib/data";
 
-const trims = ["Base", "Sport", "Premium", "Performance"];
+const trims = ["Base", "SLT", "Lariat", "King Ranch", "Platinum", "Limited"];
 
-export function VehicleFinder({ compact = false }: { compact?: boolean }) {
+export function VehicleFinder({ onDark = false }: { onDark?: boolean }) {
   const [year, setYear] = useState("");
   const [make, setMake] = useState("");
   const [model, setModel] = useState("");
   const [trim, setTrim] = useState("");
 
-  const models = make ? vehicleModels[make] ?? ["Model 1", "Model 2"] : [];
+  const models = make ? vehicleModels[make] ?? ["1500", "2500", "3500"] : [];
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 40 }}
+      initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-      className={
-        compact
-          ? "glass-strong rounded-3xl p-5 md:p-6"
-          : "glass-strong rounded-[2rem] p-6 md:p-10 shadow-glass"
-      }
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      className={`rounded-md border-2 shadow-card p-5 md:p-7 ${
+        onDark
+          ? "bg-coal-900 border-coal-950 text-bone-100"
+          : "bg-bone-50 border-coal-900"
+      }`}
     >
-      <div className="flex items-center justify-between mb-6">
-        <div className="flex items-center gap-3">
-          <span className="h-10 w-10 rounded-2xl bg-white/[0.06] border border-white/10 flex items-center justify-center">
-            <Car size={18} className="text-white/90" />
-          </span>
-          <div>
-            <div className="text-[11px] uppercase tracking-[0.22em] text-white/50">
-              Fitment Guaranteed
-            </div>
-            <div className="text-sm text-white/90">
-              Find wheels & tires that fit your vehicle
-            </div>
+      <div className="flex items-center gap-3 mb-5">
+        <span className={`h-11 w-11 flex items-center justify-center rounded-sm ${
+          onDark ? "bg-barn text-bone-50" : "bg-coal-950 text-bone-50"
+        }`}>
+          <Wrench size={18} />
+        </span>
+        <div>
+          <div className={`text-[10px] uppercase tracking-widest font-bold ${
+            onDark ? "text-amber-light" : "text-barn"
+          }`}>
+            Guaranteed Fitment · Free Returns
+          </div>
+          <div className={`text-lg font-bold ${onDark ? "text-bone-50" : "text-coal-950"}`}>
+            Find parts that fit your truck
           </div>
         </div>
       </div>
@@ -50,6 +52,7 @@ export function VehicleFinder({ compact = false }: { compact?: boolean }) {
           value={year}
           onChange={setYear}
           options={vehicleYears}
+          onDark={onDark}
         />
         <Select
           label="Make"
@@ -59,6 +62,7 @@ export function VehicleFinder({ compact = false }: { compact?: boolean }) {
             setModel("");
           }}
           options={vehicleMakes}
+          onDark={onDark}
         />
         <Select
           label="Model"
@@ -66,6 +70,7 @@ export function VehicleFinder({ compact = false }: { compact?: boolean }) {
           onChange={setModel}
           options={models}
           disabled={!make}
+          onDark={onDark}
         />
         <Select
           label="Trim"
@@ -73,6 +78,7 @@ export function VehicleFinder({ compact = false }: { compact?: boolean }) {
           onChange={setTrim}
           options={trims}
           disabled={!model}
+          onDark={onDark}
         />
       </div>
 
@@ -84,15 +90,17 @@ export function VehicleFinder({ compact = false }: { compact?: boolean }) {
         }
         className="btn-primary w-full mt-4 group"
       >
-        Find My Fitment
+        Show Me What Fits
         <ArrowRight
           size={16}
           className="transition-transform group-hover:translate-x-0.5"
         />
       </Link>
 
-      <div className="mt-4 text-center text-[11px] uppercase tracking-[0.2em] text-white/40">
-        No fee mounting · Ships in 24 hours · Free returns
+      <div className={`mt-4 text-center text-[10px] uppercase tracking-widest font-bold ${
+        onDark ? "text-bone-300" : "text-coal-500"
+      }`}>
+        Free Mounting · Free Shipping · 5-Year Warranty
       </div>
     </motion.div>
   );
@@ -104,40 +112,46 @@ function Select({
   onChange,
   options,
   disabled,
+  onDark,
 }: {
   label: string;
   value: string;
   onChange: (v: string) => void;
   options: string[];
   disabled?: boolean;
+  onDark?: boolean;
 }) {
+  const base = onDark
+    ? "border-bone-100/20 bg-coal-800 text-bone-50"
+    : "border-coal-900 bg-bone-50 text-coal-950";
+  const labelColor = onDark ? "text-amber-light" : "text-barn";
   return (
     <label
-      className={`relative flex flex-col rounded-2xl px-4 py-3 border transition-colors ${
-        disabled
-          ? "border-white/[0.06] bg-white/[0.02] opacity-60"
-          : "border-white/10 bg-white/[0.03] hover:border-white/20"
+      className={`relative flex flex-col rounded-md px-4 py-2.5 border-2 transition-colors ${base} ${
+        disabled ? "opacity-50" : "hover:border-barn"
       }`}
     >
-      <span className="text-[10px] uppercase tracking-[0.22em] text-white/40">
+      <span className={`text-[10px] uppercase tracking-widest font-bold ${labelColor}`}>
         {label}
       </span>
       <select
         disabled={disabled}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="appearance-none bg-transparent text-white outline-none pt-1 text-sm cursor-pointer disabled:cursor-not-allowed"
+        className="appearance-none bg-transparent outline-none pt-0.5 text-sm font-bold cursor-pointer disabled:cursor-not-allowed"
       >
-        <option value="" className="bg-ink-900">
+        <option value="" className={onDark ? "bg-coal-900" : "bg-bone-50"}>
           Select {label}
         </option>
         {options.map((o) => (
-          <option key={o} value={o} className="bg-ink-900">
+          <option key={o} value={o} className={onDark ? "bg-coal-900" : "bg-bone-50"}>
             {o}
           </option>
         ))}
       </select>
-      <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-white/40 text-xs">
+      <span className={`pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs ${
+        onDark ? "text-bone-300" : "text-coal-500"
+      }`}>
         ▾
       </span>
     </label>

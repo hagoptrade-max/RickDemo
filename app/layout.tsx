@@ -1,27 +1,36 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Anton, DM_Serif_Display, Barlow } from "next/font/google";
 import "./globals.css";
+import { AnnouncementBar } from "@/components/announcement-bar";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 
-const inter = Inter({
+const display = Anton({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: "400",
+  variable: "--font-display",
   display: "swap",
 });
 
-const display = Space_Grotesk({
+const serif = DM_Serif_Display({
   subsets: ["latin"],
-  variable: "--font-display",
+  weight: "400",
+  variable: "--font-serif",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
+});
+
+const body = Barlow({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-body",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "APEX — Performance Wheels & Tires",
+  title: "LONE STAR WHEEL & TIRE CO. — Heavy-Duty Wheels, Tires & Accessories · Made in USA",
   description:
-    "Premium wheels, tires, and fitment engineered for every drive. Shop by vehicle, explore forged collections, and build with confidence.",
-  metadataBase: new URL("https://apex.example.com"),
+    "Family-owned since 1987. Commercial-grade wheels, HD tires, jacks, lift kits, and accessories for hard-working trucks. Made in America, shipped free across the U.S.",
+  metadataBase: new URL("https://lonestar.example.com"),
 };
 
 export default function RootLayout({
@@ -30,8 +39,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${display.variable}`}>
-      <body className="min-h-screen bg-ink-950 text-white antialiased">
+    <html
+      lang="en"
+      className={`${body.variable} ${display.variable} ${serif.variable}`}
+    >
+      <body className="min-h-screen bg-bone-100 text-coal-900 antialiased font-sans">
+        <AnnouncementBar />
         <Navigation />
         <main className="relative">{children}</main>
         <Footer />

@@ -2,16 +2,22 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Search, ShoppingBag, Menu, X, ChevronRight } from "lucide-react";
+import { Search, ShoppingCart, Menu, X, Phone, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const links = [
+const primaryLinks = [
   { href: "/wheels", label: "Wheels" },
   { href: "/tires", label: "Tires" },
+  { href: "/accessories", label: "Accessories" },
+  { href: "/jacks", label: "Jacks & Lifts" },
   { href: "/brands", label: "Brands" },
-  { href: "/vehicle-finder", label: "Shop By Vehicle" },
-  { href: "/gallery", label: "Gallery" },
+  { href: "/vehicle-finder", label: "Shop By Truck" },
+];
+
+const secondaryLinks = [
+  { href: "/financing", label: "Financing" },
   { href: "/about", label: "About" },
+  { href: "/dealers", label: "Locations" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -20,7 +26,7 @@ export function Navigation() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 4);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -30,124 +36,160 @@ export function Navigation() {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-all duration-500",
-          scrolled ? "py-2" : "py-4"
+          "sticky top-0 z-40 transition-shadow duration-300 border-b-2",
+          scrolled
+            ? "bg-bone-50 border-coal-900 shadow-[0_4px_20px_rgba(15,10,5,0.1)]"
+            : "bg-bone-100 border-coal-900/80"
         )}
       >
-        <div className="container-x">
-          <nav
-            className={cn(
-              "flex items-center justify-between rounded-full border transition-all duration-500",
-              scrolled
-                ? "bg-black/60 border-white/10 backdrop-blur-2xl px-4 py-2 shadow-glass"
-                : "bg-white/[0.02] border-white/[0.06] backdrop-blur-xl px-5 py-3"
-            )}
-          >
-            <Link
-              href="/"
-              className="flex items-center gap-2 pl-2 pr-4 group"
-              aria-label="APEX home"
+        {/* Top bar with logo + search + cart */}
+        <div className="container-x flex items-center justify-between gap-4 py-4">
+          <Link href="/" className="flex items-center gap-3">
+            <LogoMark />
+            <div className="leading-tight">
+              <div className="h-display text-xl font-normal text-coal-950 tracking-tight">
+                LONE STAR
+              </div>
+              <div className="text-[10px] font-semibold uppercase tracking-[0.28em] text-barn">
+                Wheel & Tire Co.
+              </div>
+            </div>
+          </Link>
+
+          {/* Search center */}
+          <div className="hidden md:flex flex-1 max-w-2xl mx-6">
+            <div className="w-full flex items-stretch border-2 border-coal-900 rounded-md overflow-hidden bg-bone-50">
+              <div className="flex items-center pl-4 pr-2 text-coal-600">
+                <Search size={16} className="stroke-[2.5]" />
+              </div>
+              <input
+                type="search"
+                placeholder="Search wheels, tires, jacks, or your truck..."
+                className="flex-1 bg-transparent py-2.5 px-2 text-sm placeholder:text-coal-500 outline-none"
+              />
+              <button className="bg-coal-900 hover:bg-coal-800 text-bone-100 px-5 text-[11px] font-bold uppercase tracking-widest transition-colors">
+                Search
+              </button>
+            </div>
+          </div>
+
+          {/* Right actions */}
+          <div className="flex items-center gap-2">
+            <a
+              href="tel:9725550187"
+              className="hidden lg:inline-flex items-center gap-2 text-coal-900 hover:text-barn transition-colors border-2 border-coal-900 rounded-md px-3 py-2"
             >
-              <LogoMark />
-              <span className="font-display text-[1.1rem] font-semibold tracking-tight">
-                APEX
+              <Phone size={14} className="stroke-[2.5]" />
+              <div className="leading-tight text-left">
+                <div className="text-[9px] uppercase tracking-widest text-coal-500 font-semibold">
+                  Talk to a Pro
+                </div>
+                <div className="text-[13px] font-bold">(972) 555-0187</div>
+              </div>
+            </a>
+            <Link
+              href="/cart"
+              className="relative inline-flex items-center gap-2 bg-coal-900 hover:bg-coal-800 text-bone-100 rounded-md px-4 py-2.5 transition-colors"
+              aria-label="Cart"
+            >
+              <ShoppingCart size={16} className="stroke-[2.5]" />
+              <span className="hidden sm:inline text-[12px] font-bold uppercase tracking-widest">
+                Cart
+              </span>
+              <span className="absolute -top-1.5 -right-1.5 h-5 min-w-5 px-1 bg-barn text-bone-50 text-[10px] font-bold rounded-full flex items-center justify-center border-2 border-bone-100">
+                2
               </span>
             </Link>
+            <button
+              onClick={() => setOpen(true)}
+              className="lg:hidden inline-flex items-center justify-center h-10 w-10 rounded-md border-2 border-coal-900 text-coal-900"
+              aria-label="Open menu"
+            >
+              <Menu size={18} />
+            </button>
+          </div>
+        </div>
 
-            <ul className="hidden lg:flex items-center gap-1">
-              {links.map((l) => (
+        {/* Bottom nav rail */}
+        <nav className="hidden lg:block border-t border-coal-900/15 bg-bone-50/60">
+          <div className="container-x flex items-center justify-between">
+            <ul className="flex items-center gap-0">
+              {primaryLinks.map((l) => (
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="relative px-3 py-2 text-[13px] text-white/70 hover:text-white transition-colors rounded-full"
+                    className="relative inline-flex items-center px-4 py-3 text-[12px] font-bold uppercase tracking-widest text-coal-900 hover:text-barn transition-colors group"
+                  >
+                    {l.label}
+                    <span className="absolute left-4 right-4 -bottom-px h-0.5 bg-barn scale-x-0 group-hover:scale-x-100 origin-left transition-transform" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <ul className="flex items-center gap-0">
+              {secondaryLinks.map((l) => (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    className="inline-flex items-center px-4 py-3 text-[11px] font-semibold uppercase tracking-widest text-coal-600 hover:text-coal-900 transition-colors"
                   >
                     {l.label}
                   </Link>
                 </li>
               ))}
             </ul>
-
-            <div className="flex items-center gap-1">
-              <button
-                className="hidden sm:inline-flex items-center justify-center h-9 w-9 rounded-full text-white/70 hover:text-white hover:bg-white/[0.06] transition-colors"
-                aria-label="Search"
-              >
-                <Search size={17} />
-              </button>
-              <Link
-                href="/cart"
-                className="relative inline-flex items-center justify-center h-9 w-9 rounded-full text-white/70 hover:text-white hover:bg-white/[0.06] transition-colors"
-                aria-label="Cart"
-              >
-                <ShoppingBag size={17} />
-                <span className="absolute -top-0.5 -right-0.5 h-4 min-w-4 px-1 rounded-full text-[10px] font-medium bg-accent text-white flex items-center justify-center">
-                  2
-                </span>
-              </Link>
-              <button
-                onClick={() => setOpen(true)}
-                className="lg:hidden inline-flex items-center justify-center h-9 w-9 rounded-full text-white/80 hover:text-white hover:bg-white/[0.06] transition-colors ml-1"
-                aria-label="Open menu"
-              >
-                <Menu size={18} />
-              </button>
-            </div>
-          </nav>
-        </div>
+          </div>
+        </nav>
       </header>
 
       {/* Mobile drawer */}
       <div
         className={cn(
-          "fixed inset-0 z-[60] transition-opacity duration-500 lg:hidden",
+          "fixed inset-0 z-[60] transition-opacity duration-300 lg:hidden",
           open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         )}
       >
         <div
           onClick={() => setOpen(false)}
-          className="absolute inset-0 bg-black/70 backdrop-blur-md"
+          className="absolute inset-0 bg-coal-950/70"
         />
         <div
           className={cn(
-            "absolute right-0 top-0 h-full w-[min(420px,92vw)] bg-ink-950 border-l border-white/[0.06] transform transition-transform duration-500",
+            "absolute right-0 top-0 h-full w-[min(420px,92vw)] bg-bone-50 border-l-2 border-coal-900 transform transition-transform duration-300",
             open ? "translate-x-0" : "translate-x-full"
           )}
         >
-          <div className="flex items-center justify-between p-6 border-b border-white/[0.06]">
-            <div className="flex items-center gap-2">
+          <div className="flex items-center justify-between p-5 border-b-2 border-coal-900">
+            <div className="flex items-center gap-3">
               <LogoMark />
-              <span className="font-display font-semibold">APEX</span>
+              <span className="h-display text-lg">LONE STAR</span>
             </div>
             <button
               onClick={() => setOpen(false)}
-              className="h-9 w-9 rounded-full flex items-center justify-center hover:bg-white/[0.06]"
+              className="h-10 w-10 rounded-md border-2 border-coal-900 flex items-center justify-center"
               aria-label="Close menu"
             >
               <X size={18} />
             </button>
           </div>
-          <ul className="p-4">
-            {links.map((l) => (
+          <ul className="p-2">
+            {[...primaryLinks, ...secondaryLinks].map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="flex items-center justify-between px-4 py-4 rounded-2xl hover:bg-white/[0.04] text-lg font-medium"
+                  className="flex items-center justify-between px-4 py-4 rounded-md hover:bg-bone-200 text-base font-bold uppercase tracking-wider"
                 >
                   {l.label}
-                  <ChevronRight size={18} className="text-white/40" />
+                  <ChevronRight size={16} className="text-coal-500" />
                 </Link>
               </li>
             ))}
           </ul>
-          <div className="px-6 pt-4">
-            <Link
-              href="/vehicle-finder"
-              onClick={() => setOpen(false)}
-              className="btn-primary w-full"
-            >
-              Search Vehicle
-            </Link>
+          <div className="px-4 pb-6">
+            <a href="tel:9725550187" className="btn-primary w-full">
+              <Phone size={14} /> (972) 555-0187
+            </a>
           </div>
         </div>
       </div>
@@ -157,10 +199,10 @@ export function Navigation() {
 
 function LogoMark() {
   return (
-    <span className="relative inline-flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-white/[0.14] to-white/[0.04] border border-white/10 overflow-hidden">
-      <span className="absolute inset-[3px] rounded-full border border-white/25" />
-      <span className="absolute inset-[8px] rounded-full bg-white/80" />
-      <span className="absolute inset-[11px] rounded-full bg-black" />
+    <span className="relative inline-flex h-11 w-11 items-center justify-center bg-coal-950 border-2 border-coal-950 rounded-sm shadow-hardBtn">
+      <span className="text-amber-light text-2xl leading-none font-bold" aria-hidden>
+        ★
+      </span>
     </span>
   );
 }

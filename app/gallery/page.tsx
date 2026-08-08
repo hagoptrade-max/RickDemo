@@ -2,24 +2,25 @@ import Image from "next/image";
 import { PageHero } from "@/components/page-hero";
 import { galleryImages } from "@/lib/data";
 
-export const metadata = { title: "Gallery · APEX" };
+export const metadata = { title: "The Yard · Lone Star Wheel & Tire Co." };
 
 export default function GalleryPage() {
   return (
     <>
       <PageHero
-        kicker="Editorial"
+        kicker="The Yard"
         title={
           <>
-            The APEX{" "}
-            <span className="italic font-light text-white/60">archive.</span>
+            Trucks. Jobs. <br />
+            <span className="text-amber-light">Dirt roads.</span>
           </>
         }
-        description="Original photography from our studio, the field, and our customers around the world."
+        description="Customer builds and job-site photos from Texas to the Rockies and everywhere in between."
         image="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=2400&q=80"
+        breadcrumb={[{ label: "The Yard" }]}
       />
 
-      <section className="pb-24">
+      <section className="py-16 md:py-20 paper-texture">
         <div className="container-x">
           <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 space-y-4">
             {galleryImages.map((src, i) => {
@@ -28,7 +29,7 @@ export default function GalleryPage() {
               return (
                 <div
                   key={src}
-                  className={`relative ${cls} rounded-3xl overflow-hidden break-inside-avoid group border border-white/[0.06]`}
+                  className={`relative ${cls} rounded-md overflow-hidden break-inside-avoid group border-2 border-coal-900 shadow-card`}
                 >
                   <Image
                     src={src}

@@ -2,64 +2,62 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { SectionHeading } from "./section-heading";
 import { VehicleFinder } from "./vehicle-finder";
 
 export function ShopByVehicleSection() {
   return (
-    <section className="relative py-24 md:py-32 overflow-hidden">
-      {/* Ambient background */}
-      <div className="absolute inset-0 -z-10">
+    <section className="relative py-20 md:py-28 overflow-hidden bg-coal-950 text-bone-100 noise-warm">
+      {/* Background */}
+      <div className="absolute inset-0">
         <Image
           src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=2400&q=80"
           alt=""
           fill
-          className="object-cover object-center opacity-30"
           sizes="100vw"
+          className="object-cover object-center opacity-30"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-ink-950 via-ink-950/70 to-ink-950" />
+        <div className="absolute inset-0 bg-gradient-to-b from-coal-950 via-coal-950/70 to-coal-950" />
       </div>
 
-      <div className="container-x">
-        <SectionHeading
-          kicker="Precision Fitment"
-          title={
-            <>
-              Shop by <span className="italic font-light text-white/60">vehicle</span>
-            </>
-          }
-          description="Every wheel is verified for offset, bolt pattern, and clearance so you order with total confidence."
-          align="center"
-        />
-
-        <div className="mx-auto max-w-3xl">
-          <VehicleFinder />
-        </div>
-
-        {/* Category chips */}
+      <div className="relative container-x grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="mt-14 flex flex-wrap justify-center gap-2"
+          initial={{ opacity: 0, x: -30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.8 }}
+          className="lg:col-span-6"
         >
-          {[
-            "Truck & SUV",
-            "Sports",
-            "Luxury",
-            "EV",
-            "Off-Road",
-            "Show Cars",
-          ].map((c) => (
-            <button
-              key={c}
-              className="px-5 py-2.5 rounded-full border border-white/10 bg-white/[0.02] text-sm text-white/80 hover:text-white hover:bg-white/[0.06] hover:border-white/20 transition-colors"
-            >
-              {c}
-            </button>
-          ))}
+          <p className="kicker text-amber-light">
+            <span className="text-base leading-none">★</span>
+            Shop By Your Truck
+          </p>
+          <h2 className="mt-4 h-display text-section text-bone-50">
+            Tell us what you drive.<br />
+            <span className="text-amber-light italic font-normal font-serif normal-case tracking-tight">
+              We'll tell you what fits.
+            </span>
+          </h2>
+          <p className="mt-5 text-bone-200 text-lg max-w-md">
+            Every wheel, tire, and lift kit is verified against your truck's
+            factory specs — offset, bolt pattern, clearance, load rating. No
+            guesswork. No wrong parts on the porch.
+          </p>
+
+          <div className="mt-8 flex flex-wrap gap-2">
+            {["F-350 Dually", "RAM 3500", "Silverado HD", "Sierra Denali", "Super Duty"].map((c) => (
+              <span
+                key={c}
+                className="px-4 py-2 rounded-md border border-bone-100/20 text-xs font-bold uppercase tracking-widest text-bone-200 bg-coal-900/60"
+              >
+                {c}
+              </span>
+            ))}
+          </div>
         </motion.div>
+
+        <div className="lg:col-span-6">
+          <VehicleFinder onDark />
+        </div>
       </div>
     </section>
   );
