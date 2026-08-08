@@ -13,13 +13,14 @@ export function WheelCard({ wheel }: { wheel: Wheel }) {
       className="group card-rugged card-rugged-hover block"
     >
       {/* Image */}
-      <div className="relative aspect-square overflow-hidden bg-bone-100 border-b-2 border-coal-900">
+      <div className="relative aspect-square overflow-hidden bg-gradient-to-br from-bone-100 to-bone-200 border-b-2 border-coal-900">
+        <div className="absolute inset-0 stars-band opacity-20" />
         <Image
           src={wheel.image}
           alt={`${wheel.brand} ${wheel.model}`}
           fill
           sizes="(max-width:768px) 100vw, 33vw"
-          className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.05] group-hover:rotate-[4deg]"
+          className="object-contain object-center p-6 transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.08] group-hover:rotate-[45deg]"
         />
 
         {/* Tags */}

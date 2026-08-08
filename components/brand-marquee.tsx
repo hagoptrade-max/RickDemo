@@ -57,16 +57,17 @@ export function BrandMarquee() {
             >
               <Link
                 href={`/brands/${b.id}`}
-                className="card-rugged card-rugged-hover block aspect-[5/6] relative group"
+                className="card-rugged card-rugged-hover block aspect-[5/6] relative group bg-coal-950"
               >
+                <div className="absolute inset-0 stars-band opacity-15" />
                 <Image
                   src={b.image}
                   alt={b.name}
                   fill
                   sizes="(max-width:768px) 50vw, 25vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-[1.05]"
+                  className="object-contain p-8 transition-transform duration-700 group-hover:scale-[1.08]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-coal-950 via-coal-950/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-coal-950 via-transparent to-transparent" />
                 <div className="absolute inset-x-4 bottom-4">
                   {b.since && (
                     <div className="text-[10px] uppercase tracking-widest text-amber-light font-bold">

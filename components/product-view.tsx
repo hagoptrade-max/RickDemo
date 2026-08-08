@@ -110,15 +110,16 @@ export function ProductView({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6 }}
-              className="relative aspect-square card-rugged overflow-hidden"
+              className="relative aspect-square card-rugged overflow-hidden bg-gradient-to-br from-bone-100 to-bone-200"
             >
+              <div className="absolute inset-0 stars-band opacity-20" />
               <Image
                 src={image}
                 alt={`${brand} ${model}`}
                 fill
                 priority
                 sizes="(max-width:1024px) 100vw, 55vw"
-                className="object-cover"
+                className={variant === "wheel" ? "object-contain p-12" : "object-contain p-8"}
               />
               {/* 360 badge */}
               <div className="absolute top-5 left-5 badge bg-bone-50 text-coal-950 border-2 border-coal-900 gap-2">
@@ -154,20 +155,14 @@ export function ProductView({
 
             {/* Thumbnails */}
             <div className="mt-3 grid grid-cols-5 gap-3">
-              {[
-                image,
-                "https://images.unsplash.com/photo-1611462985358-60d3498e0364?auto=format&fit=crop&w=800&q=80",
-                "https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=800&q=80",
-                "https://images.unsplash.com/photo-1544378730-6d7166b8d1f3?auto=format&fit=crop&w=800&q=80",
-                "https://images.unsplash.com/photo-1626668893632-6f3a4466d109?auto=format&fit=crop&w=800&q=80",
-              ].map((src, i) => (
+              {[image, image, image, image, image].map((src, i) => (
                 <button
                   key={i}
-                  className={`relative aspect-square rounded-md overflow-hidden border-2 transition-colors ${
+                  className={`relative aspect-square rounded-md overflow-hidden border-2 transition-colors bg-gradient-to-br from-bone-100 to-bone-200 ${
                     i === 0 ? "border-coal-950" : "border-coal-900/25 hover:border-coal-900"
                   }`}
                 >
-                  <Image src={src} alt="" fill sizes="20vw" className="object-cover" />
+                  <Image src={src} alt="" fill sizes="20vw" className="object-contain p-2" />
                 </button>
               ))}
             </div>
@@ -419,8 +414,8 @@ export function ProductView({
       >
         <div className="container-x">
           <div className="mx-auto max-w-3xl pointer-events-auto bg-coal-950 text-bone-100 border-2 border-amber rounded-md p-2 pl-3 flex items-center gap-4 shadow-stamp">
-            <div className="relative h-11 w-11 rounded-sm overflow-hidden shrink-0 border border-bone-100/20">
-              <Image src={image} alt="" fill sizes="44px" className="object-cover" />
+            <div className="relative h-11 w-11 rounded-sm overflow-hidden shrink-0 border border-bone-100/20 bg-bone-100">
+              <Image src={image} alt="" fill sizes="44px" className="object-contain p-1" />
             </div>
             <div className="flex-1 min-w-0">
               <div className="text-[10px] uppercase tracking-widest text-amber-light font-bold">

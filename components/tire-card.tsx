@@ -19,15 +19,14 @@ export function TireCard({ tire }: { tire: Tire }) {
       href={`/product/${tire.id}`}
       className="group card-rugged card-rugged-hover block"
     >
-      <div className="relative aspect-square overflow-hidden border-b-2 border-coal-900">
+      <div className="relative aspect-square overflow-hidden bg-gradient-to-br from-bone-100 to-bone-200 border-b-2 border-coal-900">
         <Image
           src={tire.image}
           alt={`${tire.brand} ${tire.model}`}
           fill
           sizes="(max-width:768px) 100vw, 33vw"
-          className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.06]"
+          className="object-contain object-center p-6 transition-transform duration-700 group-hover:scale-[1.08]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-coal-950/60 via-transparent to-transparent" />
         <div className="absolute top-3 left-3 badge bg-coal-950 text-bone-50">
           {typeLabels[tire.type]}
         </div>

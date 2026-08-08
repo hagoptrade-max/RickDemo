@@ -31,16 +31,17 @@ export function CustomerRigs() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.7, delay: i * 0.08 }}
-              className="group relative card-rugged aspect-[4/5] block overflow-hidden bg-coal-900"
+              className="group relative card-rugged aspect-[4/5] block overflow-hidden bg-gradient-to-br from-coal-800 to-coal-950"
             >
+              <div className="absolute inset-0 stars-band opacity-10" />
               <Image
                 src={b.image}
                 alt={b.title}
                 fill
                 sizes="(max-width:768px) 100vw, 33vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-[1.05]"
+                className="object-contain p-10 transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06] group-hover:rotate-[15deg]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-coal-950 via-coal-950/30 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-coal-950 via-transparent to-transparent" />
               <div className="absolute top-4 left-4 badge bg-amber-light text-coal-950">
                 Featured Build
               </div>
